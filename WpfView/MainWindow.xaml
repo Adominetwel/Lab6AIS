@@ -1,0 +1,124 @@
+﻿<Window x:Class="WpfView.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfView"
+        mc:Ignorable="d"
+        Title="Управление сотрудниками (Декоратор + Стратегия)"
+        Height="680" Width="1150"
+        FontSize="13"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="Хранилище данных:" VerticalAlignment="Center" FontWeight="Bold" Margin="0,0,8,0"/>
+            <ComboBox ItemsSource="{Binding AvailableStorages}"
+                      SelectedItem="{Binding SelectedStorage}"
+                      DisplayMemberPath="Name"
+                      Width="210" Margin="0,0,10,0"/>
+            <Button Content="Обновить" Command="{Binding LoadCommand}" Padding="14,4"/>
+        </StackPanel>
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2.2*"/>
+                <ColumnDefinition Width="12"/>
+                <ColumnDefinition Width="1.1*"/>
+            </Grid.ColumnDefinitions>
+            <DataGrid Grid.Column="0"
+                      ItemsSource="{Binding Employees}"
+                      SelectedItem="{Binding SelectedEmployee}"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      SelectionMode="Single"
+                      VerticalGridLinesBrush="#E0E0E0"
+                      HorizontalGridLinesBrush="#E0E0E0">
+                <DataGrid.Resources>
+                    <Style x:Key="WrapTextStyle" TargetType="TextBlock">
+                        <Setter Property="TextWrapping" Value="Wrap"/>
+                        <Setter Property="Padding" Value="6,6"/>
+                        <Setter Property="VerticalAlignment" Value="Center"/>
+                    </Style>
+                    <Style x:Key="CellTextStyle" TargetType="TextBlock">
+                        <Setter Property="Padding" Value="6,6"/>
+                        <Setter Property="VerticalAlignment" Value="Center"/>
+                    </Style>
+                </DataGrid.Resources>
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Имя"
+                                        Binding="{Binding Name}"
+                                        Width="140"
+                                        ElementStyle="{StaticResource WrapTextStyle}"/>
+                    <DataGridTextColumn Header="Должность и характеристики (GetInfo)"
+                                        Binding="{Binding Info}"
+                                        Width="*"
+                                        ElementStyle="{StaticResource WrapTextStyle}"/>
+                    <DataGridTextColumn Header="Оклад"
+                                        Binding="{Binding BaseSalary, StringFormat=N2}"
+                                        Width="90"
+                                        ElementStyle="{StaticResource CellTextStyle}"/>
+                    <DataGridTextColumn Header="К выплате"
+                                        Binding="{Binding FinalSalary, StringFormat=N2}"
+                                        Width="95"
+                                        ElementStyle="{StaticResource CellTextStyle}"/>
+                    <DataGridTextColumn Header="Банк"
+                                        Binding="{Binding BankName}"
+                                        Width="165"
+                                        ElementStyle="{StaticResource WrapTextStyle}"/>
+                </DataGrid.Columns>
+            </DataGrid>
+            <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <GroupBox Header="Новый сотрудник" Padding="8" Margin="0,0,0,10">
+                        <StackPanel>
+                            <TextBlock Text="Имя:"/>
+                            <TextBox Text="{Binding NewName, UpdateSourceTrigger=PropertyChanged}" Margin="0,2,0,6"/>
+                            <TextBlock Text="Базовый оклад:"/>
+                            <TextBox Text="{Binding NewSalary, UpdateSourceTrigger=PropertyChanged}" Margin="0,2,0,6"/>
+                            <TextBlock Text="Должность:"/>
+                            <ComboBox ItemsSource="{Binding Roles}" SelectedItem="{Binding NewRole}" Margin="0,2,0,6"/>
+                            <TextBlock Text="Банк:"/>
+                            <ComboBox ItemsSource="{Binding Banks}" SelectedItem="{Binding NewBank}" Margin="0,2,0,8"/>
+                            <Button Content="Добавить сотрудника" Command="{Binding CreateEmployeeCommand}" Padding="6"/>
+                        </StackPanel>
+                    </GroupBox>
+                    <GroupBox Header="Смена банка «на лету» (Стратегия)" Padding="8" Margin="0,0,0,10">
+                        <StackPanel>
+                            <ComboBox ItemsSource="{Binding Banks}" SelectedItem="{Binding TargetBank}" Margin="0,0,0,6"/>
+                            <Button Content="Перевести выбранного на этот банк" Command="{Binding ChangeBankCommand}" Padding="6"/>
+                        </StackPanel>
+                    </GroupBox>
+                    <GroupBox Header="Добавить учёную степень (Декоратор)" Padding="8" Margin="0,0,0,10">
+                        <StackPanel>
+                            <TextBlock Text="Область наук:"/>
+                            <TextBox Text="{Binding ScienceArea, UpdateSourceTrigger=PropertyChanged}" Margin="0,2,0,4"/>
+                            <TextBlock Text="Тема диссертации:"/>
+                            <TextBox Text="{Binding DissertationTitle, UpdateSourceTrigger=PropertyChanged}" Margin="0,2,0,4"/>
+                            <TextBlock Text="Год защиты:"/>
+                            <TextBox Text="{Binding DegreeYear, UpdateSourceTrigger=PropertyChanged}" Margin="0,2,0,6"/>
+                            <Button Content="Присвоить степень" Command="{Binding AddDegreeCommand}" Padding="6"/>
+                        </StackPanel>
+                    </GroupBox>
+                    <GroupBox Header="Добавить сертификат English (Декоратор)" Padding="8" Margin="0,0,0,10">
+                        <StackPanel>
+                            <TextBlock Text="Наименование сертификата:"/>
+                            <TextBox Text="{Binding ExamTitle, UpdateSourceTrigger=PropertyChanged}" Margin="0,2,0,4"/>
+                            <TextBlock Text="Год получения:"/>
+                            <TextBox Text="{Binding CertificateYear, UpdateSourceTrigger=PropertyChanged}" Margin="0,2,0,6"/>
+                            <Button Content="Добавить сертификат" Command="{Binding AddEnglishCommand}" Padding="6"/>
+                        </StackPanel>
+                    </GroupBox>
+
+                    <Button Content="Удалить выбранного сотрудника" Command="{Binding DeleteEmployeeCommand}" Padding="6"/>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+        <StatusBar Grid.Row="2" Margin="0,8,0,0">
+            <StatusBarItem Content="{Binding StatusMessage}"/>
+        </StatusBar>
+    </Grid>
+</Window>

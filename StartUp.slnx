@@ -1,6 +1,9 @@
 <Solution>
+  <Project Path="ConsoleView/ConsoleView.csproj" Id="2af27e3f-b407-432d-bb5d-fbc7da048ad8" />
   <Project Path="DAL/DAL.csproj" Id="d7b59723-4714-4de7-b48d-2bd312e2e062" />
   <Project Path="Model/Model.csproj" />
+  <Project Path="Presentation/Presentation.csproj" Id="8fc91e69-6bb9-40a1-88c3-d859192d17ef" />
   <Project Path="Shared/Shared.csproj" />
   <Project Path="StartUp/StartUp.csproj" />
+  <Project Path="WpfView/WpfView.csproj" Id="3b51c2d5-f5bb-49c7-8a49-83cbe4e4f2d3" />
 </Solution>
