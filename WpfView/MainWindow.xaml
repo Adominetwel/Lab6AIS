@@ -31,7 +31,7 @@
             </Grid.ColumnDefinitions>
             <DataGrid Grid.Column="0"
                       ItemsSource="{Binding Employees}"
-                      SelectedItem="{Binding SelectedEmployee}"
+                      SelectedItem="{Binding SelectedEmployee, Mode=TwoWay}"
                       AutoGenerateColumns="False"
                       IsReadOnly="True"
                       SelectionMode="Single"
@@ -86,13 +86,13 @@
                             <Button Content="Добавить сотрудника" Command="{Binding CreateEmployeeCommand}" Padding="6"/>
                         </StackPanel>
                     </GroupBox>
-                    <GroupBox Header="Смена банка «на лету» (Стратегия)" Padding="8" Margin="0,0,0,10">
+                    <GroupBox Header="Смена банка" Padding="8" Margin="0,0,0,10">
                         <StackPanel>
                             <ComboBox ItemsSource="{Binding Banks}" SelectedItem="{Binding TargetBank}" Margin="0,0,0,6"/>
                             <Button Content="Перевести выбранного на этот банк" Command="{Binding ChangeBankCommand}" Padding="6"/>
                         </StackPanel>
                     </GroupBox>
-                    <GroupBox Header="Добавить учёную степень (Декоратор)" Padding="8" Margin="0,0,0,10">
+                    <GroupBox Header="Добавить учёную степень" Padding="8" Margin="0,0,0,10">
                         <StackPanel>
                             <TextBlock Text="Область наук:"/>
                             <TextBox Text="{Binding ScienceArea, UpdateSourceTrigger=PropertyChanged}" Margin="0,2,0,4"/>
@@ -103,7 +103,7 @@
                             <Button Content="Присвоить степень" Command="{Binding AddDegreeCommand}" Padding="6"/>
                         </StackPanel>
                     </GroupBox>
-                    <GroupBox Header="Добавить сертификат English (Декоратор)" Padding="8" Margin="0,0,0,10">
+                    <GroupBox Header="Добавить сертификат English" Padding="8" Margin="0,0,0,10">
                         <StackPanel>
                             <TextBlock Text="Наименование сертификата:"/>
                             <TextBox Text="{Binding ExamTitle, UpdateSourceTrigger=PropertyChanged}" Margin="0,2,0,4"/>

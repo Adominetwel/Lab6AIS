@@ -34,13 +34,14 @@ namespace ConsoleView
                     case "5": SwitchDb(); break;
                     case "6": DeleteEmployee(); break;
                 }
-                await Task.Delay(150);
+                await Task.Delay(100);
                 Console.WriteLine($"[Статус]: {_vm.StatusMessage}");
             }
         }
         private void CreateEmployee()
         {
-            Console.Write("Имя: "); _vm.NewName = Console.ReadLine() ?? "";
+            Console.Write("Имя: "); 
+            _vm.NewName = Console.ReadLine() ?? "";
             Console.Write("Оклад: "); 
             if (double.TryParse(Console.ReadLine(), out var sal))
                 _vm.NewSalary = sal;
@@ -67,9 +68,13 @@ namespace ConsoleView
         private void AddDegree()
         {
             if (!SelectEmployee()) return;
-            Console.Write("Область наук: "); _vm.ScienceArea = Console.ReadLine() ?? "";
-            Console.Write("Тема диссертации: "); _vm.DissertationTitle = Console.ReadLine() ?? "";
-            Console.Write("Год защиты: "); if (int.TryParse(Console.ReadLine(), out var y)) _vm.DegreeYear = y;
+            Console.Write("Область наук: "); 
+            _vm.ScienceArea = Console.ReadLine() ?? "";
+            Console.Write("Тема диссертации: "); 
+            _vm.DissertationTitle = Console.ReadLine() ?? "";
+            Console.Write("Год защиты: "); 
+            if (int.TryParse(Console.ReadLine(), out var y)) 
+                _vm.DegreeYear = y;
             if (_vm.AddDegreeCommand.CanExecute(null))
                 _vm.AddDegreeCommand.Execute(null);
         }
