@@ -5,7 +5,7 @@ using System.Text;
 
 namespace Shared.DALInterfaces.UnitOfWork
 {
-    public interface IStorageProvider : IDisposable
+    public interface IStorageProvider
     {
         string Name { get; }
         IEmployeeRepository Employees { get; }
